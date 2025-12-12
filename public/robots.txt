@@ -1,0 +1,9 @@
+# Robots.txt para Ferrepuq
+# https://ferrepuq.netlify.app
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://ferrepuq.netlify.app/sitemap.xml
+

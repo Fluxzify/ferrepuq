@@ -12,7 +12,7 @@ const {
   description = "Ferrepuq ofrece todo lo necesario para tu ferretería en Punta Arenas: herramientas, materiales de construcción y asesoría experta. Precios accesibles y atención personalizada."
 } = Astro.props;
 
-const siteUrl = "https://ferrepuq.cl";
+const siteUrl = "https://ferrepuq.netlify.app";
 const ogImage = `${siteUrl}/preview.png`;
 ---
 
@@ -62,20 +62,16 @@ const ogImage = `${siteUrl}/preview.png`;
   </head>
 
   <body class="min-h-screen flex flex-col">
-   <header class="relative bg-secondary text-white p-4 flex items-center justify-between gap-4">
+   <header class="relative bg-secondary text-white px-4 py-3 sm:py-4 flex items-center justify-between gap-4">
   <h1 class="sr-only">Ferrepuq - Ferretería online</h1>
 
-  <div class="flex items-center"> 
-<img 
-  src="/SmallLogo.png" 
-  alt="Icono de la marca" 
-  class="h-16 sm:h-20 md:h-24 lg:h-28 xl:h-32 w-auto object-contain" 
-/> 
-  </div>
-
-  <div class="flex items-center flex-1 justify-center">
-    <img src="/BigLogo.webp" alt="Nombre" class="h-10 sm:h-12 md:h-14 lg:h-16 xl:h-20 w-auto object-contain" />
-  </div>
+  <a href="/" class="flex items-center">
+    <img 
+      src="/BigLogo.webp" 
+      alt="Ferrepuq - Logo" 
+      class="h-10 sm:h-12 md:h-14 lg:h-16 w-auto object-contain" 
+    />
+  </a>
 
   <div class="flex items-center gap-2">
     <div class="drawer drawer-end sm:hidden">
