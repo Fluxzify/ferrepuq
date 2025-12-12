@@ -1,27 +1,84 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Titillium+Web:wght@200;300;400;600;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,400&display=swap');
 
 @import "tailwindcss";
 @plugin "daisyui";
 
 @theme {
- 
-     --font-anton: 'Anton', sans-serif;
+  --font-anton: 'Anton', sans-serif;
   --font-titillium: 'Titillium Web', sans-serif;
-   --font-sans: var(--font-titillium);
+  --font-sans: var(--font-titillium);
 }
-    
+
 @plugin "daisyui/theme" {
   name: "mytheme";
-  default: true; /* set as default */
-  prefersdark: false; /* set as default dark mode (prefers-color-scheme:dark) */
-  color-scheme: light; /* color of browser-provided UI */
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
 
- 
   --color-primary: #f78837; 
   --color-primary-content: oklch(98% 0.01 240);
   --color-secondary: #002432;
   --color-secondary-content: oklch(98% 0.01 200);
   --color-accent: #26c7b7;
   --color-accent-content: oklch(98% 0.01 160);
-  
+}
+
+/* Base typography */
+html {
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-titillium);
+  font-weight: 400;
+  color: #1a1a1a;
+}
+
+/* Typography scale */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-anton);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+p {
+  line-height: 1.7;
+}
+
+/* Links */
+a {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Swiper custom styles */
+.swiper-container-custom {
+  --swiper-navigation-color: #26c7b7;
+  --swiper-pagination-color: #26c7b7;
+}
+
+.swiper-container-custom .swiper-button-next,
+.swiper-container-custom .swiper-button-prev {
+  color: #26c7b7;
+}
+
+.swiper-container-custom .swiper-pagination-bullet-active {
+  background-color: #26c7b7;
+}
+
+/* Improved focus states for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #26c7b7;
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background-color: #26c7b7;
+  color: white;
 }

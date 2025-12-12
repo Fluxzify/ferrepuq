@@ -1,46 +1,83 @@
 ---
 import Icon from "../components/Icon.jsx";
+import WhatsAppButton from "../components/WhatsAppButton";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "Ferrepuq - Todo para ferretería en un solo lugar",
+  description = "Ferrepuq ofrece todo lo necesario para tu ferretería en Punta Arenas: herramientas, materiales de construcción y asesoría experta. Precios accesibles y atención personalizada."
+} = Astro.props;
+
+const siteUrl = "https://ferrepuq.cl";
+const ogImage = `${siteUrl}/preview.png`;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="mytheme">
+<html lang="es" data-theme="mytheme">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<link rel="icon" href="/favicon.ico" sizes="any" />
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/SmallLogo.png" />
 
+    <!-- SEO básico -->
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content="Ferrepuq ofrece todo lo necesario para tu ferretería: herramientas, materiales y asesoría experta." />
-    <title>Ferrepuq - Todo para ferretería en un solo lugar</title>
-    <link rel="canonical" href="https://tu-dominio.com/" />
-<meta property="og:title" content="Ferrepuq - Todo para ferretería en un solo lugar" />
-<meta property="og:description" content="Ferrepuq ofrece herramientas, materiales y asesoría experta para tu ferretería." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://tu-dominio.com/" />
-<meta property="og:image" content="https://tu-dominio.com/preview.png" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Ferrepuq - Todo para ferretería en un solo lugar" />
-<meta name="twitter:description" content="Ferrepuq ofrece herramientas, materiales y asesoría experta para tu ferretería." />
-<meta name="twitter:image" content="https://tu-dominio.com/preview.png" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="ferretería, Punta Arenas, herramientas, materiales construcción, Ferrepuq, ferretería Magallanes, tornillos, pintura, electricidad, plomería" />
+    <meta name="author" content="Ferrepuq" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={siteUrl} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="Ferrepuq" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={siteUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Geo tags para SEO local -->
+    <meta name="geo.region" content="CL-MA" />
+    <meta name="geo.placename" content="Punta Arenas" />
+    
+    <!-- Theme color -->
+    <meta name="theme-color" content="#002432" />
+    <meta name="msapplication-TileColor" content="#002432" />
   </head>
 
-  <body class="min-h-screen flex flex-col space-y-10 ">
-   <header class="relative bg-secondary text-white p-4 flex items-center justify-between">
+  <body class="min-h-screen flex flex-col">
+   <header class="relative bg-secondary text-white p-4 flex items-center justify-between gap-4">
   <h1 class="sr-only">Ferrepuq - Ferretería online</h1>
 
-  <div> 
+  <div class="flex items-center"> 
 <img 
   src="/SmallLogo.png" 
   alt="Icono de la marca" 
-  class="h-20 sm:h-22 md:h-24 lg:h-26 xl:h-28 2xl:h-30 w-auto" 
-/> </div>
-
-  <div>
-    <img src="/BigLogo.webp" alt="Nombre" class="h-12 sm:h-14 md:h-16 lg:h-18" />
+  class="h-16 sm:h-20 md:h-24 lg:h-28 xl:h-32 w-auto object-contain" 
+/> 
   </div>
 
-  <div class="flex items-center">
+  <div class="flex items-center flex-1 justify-center">
+    <img src="/BigLogo.webp" alt="Nombre" class="h-10 sm:h-12 md:h-14 lg:h-16 xl:h-20 w-auto object-contain" />
+  </div>
+
+  <div class="flex items-center gap-2">
     <div class="drawer drawer-end sm:hidden">
       <input id="my-drawer" type="checkbox" class="drawer-toggle" />
       <div class="drawer-content">
@@ -69,40 +106,42 @@ import Icon from "../components/Icon.jsx";
 </header>
 
 
-    <main class="flex-1 p-4">
+    <main class="flex-1">
       <slot />
     </main>
 
-    <footer class="bg-secondary text-white px-4 ">
+    <!-- Botón flotante de WhatsApp -->
+    <WhatsAppButton 
+      phone="56997598737" 
+      message="Hola Ferrepuq, me gustaría hacer una consulta"
+      client:load
+    />
 
-      <div class="flex flex-row justify-center px-4 gap-12 pt-6">
+    <footer class="bg-secondary text-white py-6 mt-10">
+
+      <div class="flex flex-row justify-center items-center gap-6 sm:gap-8 px-4">
         
         <Icon
           image="/facebook.webp"
           url="https://www.facebook.com/p/ferrepuq-61560276114678/?locale=es_LA"
+          size="lg"
           client:load
         />
         <Icon
           image="/whatsapp.webp"
           url="https://wa.me/56912345678"
+          size="lg"
           client:load
         />
         <Icon
           image="/instagram.webp"
           url="https://www.instagram.com/ferrepuq_ferreteria/"
+          size="lg"
           client:load
         />
       </div>
-<div class="divider before:bg-white after:bg-white text-white"></div>
 
-      <div class="flex flex-row justify-center items-center px-5 gap-4">
-  <p>© {new Date().getFullYear()} - Josevg _ Dev</p>
-  <Icon
-    image="/github.webp"
-    url="https://github.com/JoseVG-Dev"
-    client:load
-  />
-</div>
+      <p class="text-xs sm:text-sm text-white/60 text-center mt-6">© {new Date().getFullYear()} Ferrepuq - Todos los derechos reservados</p>
 
     </footer>
   </body>

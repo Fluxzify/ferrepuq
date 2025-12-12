@@ -56,44 +56,44 @@ const estado = isOpen();
 
 <Layout>
 
-<main class="container mx-auto mt-10 px-4 space-y-10">
+<main class="container mx-auto mt-6 mb-10 px-4 sm:px-6 lg:px-8 space-y-10 max-w-7xl">
   
-<div class="w-full max-w-md sm:max-w-lg md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto">
+<div class="w-full mx-auto">
   <SwiperCarousel client:visible {images} />
 </div>
 
   <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
 
-    <div class="flex flex-col space-y-6 text-center lg:text-left leading-relaxed text-base">
-      <h2 class="font-anton text-primary text-xl sm:text-2xl md:text-3xl lg:text-4xl">
+    <div class="flex flex-col space-y-5 text-center lg:text-left">
+      <h2 class="font-anton text-primary text-2xl sm:text-3xl md:text-4xl tracking-wide">
         Información de contacto
       </h2>
 
-      <address class="not-italic text-sm sm:text-base md:text-lg lg:text-xl space-y-2">
-        <p>
-          Email: 
+      <address class="not-italic space-y-3">
+        <p class="text-base sm:text-lg">
+          <span class="font-semibold text-secondary">Email:</span> 
           <a href="mailto:patagonicaspa2020@gmail.com" 
-             class="text-accent underline hover:opacity-80">
+             class="text-accent hover:underline hover:opacity-80 transition-all">
             patagonicaspa2020@gmail.com
           </a>
         </p>
-        <p>
-          Teléfono: 
+        <p class="text-base sm:text-lg">
+          <span class="font-semibold text-secondary">Teléfono:</span> 
           <a href="tel:+56997598737" 
-             class="text-accent underline hover:opacity-80">
+             class="text-accent hover:underline hover:opacity-80 transition-all">
             +56 9 9759 8737
           </a>
         </p>
       </address>
 
-      <div>
-        <h3 class=" font-anton  text-base sm:text-lg md:text-xl lg:text-2xl text-primary">
+      <div class="space-y-2">
+        <h3 class="font-anton text-xl sm:text-2xl text-primary tracking-wide">
           Horarios
         </h3>
-        <p class={`font-bold text-sm sm:text-base md:text-lg lg:text-xl ${estado.includes("Cerrado") ? "text-red-600" : "text-green-600"}`}>
+        <p class={`font-semibold text-base sm:text-lg ${estado.includes("Cerrado") ? "text-red-600" : "text-green-600"}`}>
   {estado}
 </p>
-        <ul class="text-sm sm:text-base md:text-lg lg:text-xl space-y-1">
+        <ul class="text-sm sm:text-base space-y-1 text-gray-700">
           <li>Lunes a Viernes: 10:00 - 19:00</li>
           <li>Sábados: 10:00 - 13:00 y 15:00 - 19:00</li>
           <li>Domingos: 10:00 - 13:00</li>
